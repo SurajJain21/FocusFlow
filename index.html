@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusFlow — Your Productivity Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== LOGIN PAGE ===== -->
+  <div id="login-page" class="login-page">
+    <div class="login-bg-decoration"></div>
+    <div class="login-bg-decoration two"></div>
+    <div class="login-card">
+      <div class="login-logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">FocusFlow</span>
+      </div>
+      <h2 class="login-title">Welcome Back</h2>
+      <p class="login-subtitle">Your productivity journey starts here.</p>
+      <div class="form-group">
+        <label for="login-name">Your Name</label>
+        <input type="text" id="login-name" placeholder="e.g. Aryan Sharma" autocomplete="off" />
+      </div>
+      <div class="form-group">
+        <label for="login-email">Email Address</label>
+        <input type="email" id="login-email" placeholder="e.g. aryan@gmail.com" autocomplete="off" />
+      </div>
+      <button class="btn-login" id="login-btn">Enter Dashboard <span>→</span></button>
+      <p class="login-note">No account needed. Data saved locally.</p>
+    </div>
+  </div>
+
+  <!-- ===== MAIN APP ===== -->
+  <div id="app" class="app hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">FocusFlow</span>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-section="dashboard">
+          <span class="nav-icon">⊞</span> Dashboard
+        </button>
+        <button class="nav-item" data-section="tasks">
+          <span class="nav-icon">✓</span> Tasks
+        </button>
+        <button class="nav-item" data-section="analytics">
+          <span class="nav-icon">◈</span> Analytics
+        </button>
+        <button class="nav-item" data-section="settings">
+          <span class="nav-icon">◎</span> Settings
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="logout-btn">↩ Logout</button>
+      </div>
+    </aside>
+
+    <!-- HAMBURGER (mobile) -->
+    <button class="hamburger" id="hamburger">&#9776;</button>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- TOP BAR -->
+      <div class="topbar">
+        <div class="topbar-left">
+          <h1 class="greeting" id="greeting">Good Morning</h1>
+          <p class="greeting-name" id="greeting-name">Loading...</p>
+          <p class="greeting-sub" id="greeting-sub">Let's make today count.</p>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-date" id="topbar-date"></div>
+          <div class="user-avatar" id="user-avatar">A</div>
+        </div>
+      </div>
+
+      <!-- ===== DASHBOARD SECTION ===== -->
+      <section class="section active" id="section-dashboard">
+
+        <!-- STATS CARDS -->
+        <div class="cards-grid">
+          <div class="stat-card gold">
+            <div class="stat-icon">🏆</div>
+            <div class="stat-info">
+              <span class="stat-label">Today's Score</span>
+              <span class="stat-value" id="dash-score">0%</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-info">
+              <span class="stat-label">Completed</span>
+              <span class="stat-value" id="dash-completed">0</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-info">
+              <span class="stat-label">Streak</span>
+              <span class="stat-value" id="dash-streak">0 days</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-info">
+              <span class="stat-label">Tracking</span>
+              <span class="stat-value" id="dash-duration">7 days</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROGRESS + COUNTDOWN ROW -->
+        <div class="mid-row">
+          <div class="progress-card">
+            <div class="progress-card-header">
+              <span>Daily Progress</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="progress-bar"></div>
+            </div>
+            <p class="progress-sub" id="progress-sub">Add tasks to get started!</p>
+          </div>
+          <div class="countdown-card">
+            <p class="countdown-label">Day ends in</p>
+            <div class="countdown-time" id="countdown-time">--:--:--</div>
+            <p class="countdown-sub" id="countdown-sub">Set in Settings</p>
+          </div>
+        </div>
+
+        <!-- QUOTE CARD -->
+        <div class="quote-card">
+          <span class="quote-mark">"</span>
+          <p class="quote-text" id="quote-text">Focus is the art of knowing what to ignore.</p>
+          <span class="quote-author" id="quote-author">— James Clear</span>
+        </div>
+
+        <!-- RECENT TASKS PREVIEW -->
+        <div class="section-heading">Recent Tasks</div>
+        <div id="dash-tasks-preview" class="dash-tasks-preview">
+          <p class="empty-state">No tasks yet. Head to the Tasks section!</p>
+        </div>
+
+      </section>
+
+      <!-- ===== TASKS SECTION ===== -->
+      <section class="section" id="section-tasks">
+        <div class="section-heading">My Tasks</div>
+
+        <!-- ADD TASK FORM -->
+        <div class="add-task-card">
+          <div class="add-task-row">
+            <input type="text" id="task-input" placeholder="What do you want to accomplish today?" />
+            <button class="btn-add" id="add-task-btn">+ Add</button>
+          </div>
+          <div class="add-task-extras">
+            <select id="task-priority">
+              <option value="low">🟢 Low Priority</option>
+              <option value="medium" selected>🟡 Medium Priority</option>
+              <option value="high">🔴 High Priority</option>
+            </select>
+            <select id="task-category">
+              <option value="general">📁 General</option>
+              <option value="study">📚 Study</option>
+              <option value="work">💼 Work</option>
+              <option value="health">🏃 Health</option>
+              <option value="personal">🌟 Personal</option>
+            </select>
+            <input type="date" id="task-due" />
+          </div>
+        </div>
+
+        <!-- FILTER TABS -->
+        <div class="task-filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="pending">Pending</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+
+        <!-- TASK LIST -->
+        <div id="task-list" class="task-list">
+          <p class="empty-state">No tasks yet. Add one above! 🌟</p>
+        </div>
+
+      </section>
+
+      <!-- ===== ANALYTICS SECTION ===== -->
+      <section class="section" id="section-analytics">
+        <div class="section-heading">Analytics</div>
+
+        <!-- TOP STATS -->
+        <div class="analytics-grid">
+          <div class="analytics-card">
+            <div class="circular-progress" id="circular-progress">
+              <svg viewBox="0 0 100 100">
+                <circle class="bg-circle" cx="50" cy="50" r="40"/>
+                <circle class="fg-circle" id="progress-circle" cx="50" cy="50" r="40"/>
+              </svg>
+              <div class="circular-label" id="circular-label">0%</div>
+            </div>
+            <p>Completion Rate</p>
+          </div>
+          <div class="analytics-stats">
+            <div class="a-stat-card">
+              <span class="a-stat-val" id="a-total">0</span>
+              <span class="a-stat-lbl">Total Tasks</span>
+            </div>
+            <div class="a-stat-card green">
+              <span class="a-stat-val" id="a-done">0</span>
+              <span class="a-stat-lbl">Completed</span>
+            </div>
+            <div class="a-stat-card amber">
+              <span class="a-stat-val" id="a-pending">0</span>
+              <span class="a-stat-lbl">Pending</span>
+            </div>
+            <div class="a-stat-card streak">
+              <span class="a-stat-val" id="a-streak">0</span>
+              <span class="a-stat-lbl">Day Streak 🔥</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- WEEKLY CHART -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <span>Weekly Productivity</span>
+            <span class="chart-sub">Tasks completed per day</span>
+          </div>
+          <div class="bar-chart" id="bar-chart"></div>
+          <div class="bar-labels" id="bar-labels"></div>
+        </div>
+
+        <!-- CATEGORY BREAKDOWN -->
+        <div class="section-heading" style="margin-top:1.5rem">By Category</div>
+        <div class="category-breakdown" id="category-breakdown"></div>
+
+      </section>
+
+      <!-- ===== SETTINGS SECTION ===== -->
+      <section class="section" id="section-settings">
+        <div class="section-heading">Settings</div>
+
+        <div class="settings-card">
+          <h3 class="settings-group-title">⏰ Day Ending Time</h3>
+          <p class="settings-desc">Set when your productive day officially ends.</p>
+          <div class="settings-row">
+            <input type="time" id="day-end-time" value="22:00" />
+            <button class="btn-save" id="save-time-btn">Save</button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3 class="settings-group-title">📅 Tracking Duration</h3>
+          <p class="settings-desc">How long do you want to track your productivity?</p>
+          <div class="duration-options">
+            <button class="duration-btn active" data-days="1">1 Day</button>
+            <button class="duration-btn" data-days="7">7 Days</button>
+            <button class="duration-btn" data-days="30">30 Days</button>
+            <button class="duration-btn" data-days="custom">Custom</button>
+          </div>
+          <div class="custom-days-row hidden" id="custom-days-row">
+            <input type="number" id="custom-days-input" placeholder="Enter days" min="1" max="365" />
+            <button class="btn-save" id="save-custom-btn">Set</button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3 class="settings-group-title">🗑️ Danger Zone</h3>
+          <p class="settings-desc">Permanently reset all your data.</p>
+          <button class="btn-danger" id="reset-btn">Reset All Data</button>
+        </div>
+
+        <div class="settings-card">
+          <h3 class="settings-group-title">👤 Profile</h3>
+          <div class="profile-row">
+            <div class="profile-avatar-big" id="profile-avatar-big">A</div>
+            <div class="profile-info">
+              <span id="profile-name-display">Name</span>
+              <span id="profile-email-display">email@example.com</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
